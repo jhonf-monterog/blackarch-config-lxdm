@@ -1,0 +1,33 @@
+#lxdm {
+	background-image: url("blackarch.jpg");
+	/* fill the screen at any resolution, keeping the proportions (it was tiled);
+	   on narrower screens (4:3, 5:4) it trims the left side and keeps the logo */
+	background-size: cover;
+	background-position: right center;
+	background-repeat: no-repeat;
+}
+
+#bottom_pane {
+	background-color: rgba(0,0,0,0.24);
+}
+
+#time {
+	font-family: "Terminus (TTF)";
+	color: #0d3264;
+}
+
+#user_list, #login_entry {
+	background-image: none;
+	background-color: #000000;
+	color: #6298e0;
+}
+
+#prompt, #bottom_pane GtkLabel {
+	color: #6298e0;
+}
+
+/* Quit: the same space between icon and text as the Desktop, Language and
+   Keyboard fields (6 px; GTK buttons use 2) */
+#exit {
+	-GtkButton-image-spacing: 6;
+}

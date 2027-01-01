@@ -1,0 +1,27 @@
+#!/bin/sh
+#
+# greeter - LXDM runs it as the lxdm user in place of lxdm-greeter-gtk
+# (lxdm.conf: greeter=). Before the login screen is shown it
+#  - sets the Spanish layout, like /etc/X11/xorg.conf.d/00-keyboard.conf. X gives
+#    that one only to the keyboards themselves; the core keyboard keeps "us" until
+#    the first key press, and the greeter reads it to pick its "Keyboard" entry.
+#  - sets the highest resolution (blackarch-max-resolution, from
+#    blackarch-config-x11), so the greeter starts at its final size: it hides the
+#    "Keyboard" entry when the screen is narrower than 1024 pixels.
+# Then it runs the real greeter with the same arguments.
+
+GREETER=/usr/lib/lxdm/lxdm-greeter-gtk
+
+# LXDM does not always pass XAUTHORITY; its auth file belongs to the lxdm user
+if [ -z "${XAUTHORITY:-}" ] && [ -r "/var/run/lxdm/lxdm-${DISPLAY}.auth" ]; then
+  XAUTHORITY="/var/run/lxdm/lxdm-${DISPLAY}.auth"
+  export XAUTHORITY
+fi
+
+timeout 10 setxkbmap -layout es >/dev/null 2>&1
+
+if [ -x /usr/local/bin/blackarch-max-resolution ]; then
+  timeout 10 /usr/local/bin/blackarch-max-resolution >/dev/null 2>&1
+fi
+
+exec "$GREETER" "$@"

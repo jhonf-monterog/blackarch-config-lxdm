@@ -1,0 +1,17 @@
+#!/bin/sh
+#
+# LoginReady - LXDM runs it as root once the login screen is up.
+# It gets DISPLAY but not XAUTHORITY, so it uses LXDM's own X auth file.
+
+if [ -z "${XAUTHORITY:-}" ] && [ -f "/var/run/lxdm/lxdm-${DISPLAY}.auth" ]; then
+  XAUTHORITY="/var/run/lxdm/lxdm-${DISPLAY}.auth"
+  export XAUTHORITY
+fi
+
+# highest resolution on every screen (installed from blackarch-config-x11); --watch
+# keeps it up to date (monitor plugged in, VM window resized) while X runs, also
+# during the sessions, because LXDM keeps the same X server after a logout
+if [ -x /usr/local/bin/blackarch-max-resolution ]; then
+  setsid /usr/local/bin/blackarch-max-resolution --watch </dev/null >/dev/null 2>&1 &
+fi
+exit 0
